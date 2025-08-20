@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Study Abroad by Dev Ahlawat</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    margin: 0; padding: 0;
+  }
+  header {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+    letter-spacing: 2px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+  .flags-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 15px;
+  }
+  .flag-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: transform 0.2s ease;
+  }
+  .flag-img:hover {
+    transform: scale(1.1);
+    border-color: #343a40;
+  }
+  /* Modal styles */
+  .modal-bg {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  .modal-bg.active {
+    display: flex;
+  }
+  .modal {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    max-width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .modal h2 {
+    margin-top: 0;
+  }
+  .modal button.close-btn {
+    background: #343a40;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>STUDY ABROAD BY DEV AHLAWAT</h1>
+</header>
+
+<div class="flags-container">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAAXNSR0IArs4c6QAAAPlJREFUeF7t1DEKACAIAzE39z9TbQJK50Rzh2yxqA0DFhRMi3DszW95T68k5y6EM8lPMq37PzPNhML8aIXr5qVFLADBgkQB4By4SE8CtF6L/QtCkALAwCq9hBoOhk0YFQIMCAzAAQcMIB3AHkoFAIBAGUA8P4vGvYShogCgoOYKEzMAA6w3LshxPt2nmgAyAAqOFC1DoXDh/3OBffoK8Fh8O7w5+y+cx7gqzHGJPCANRAACAx4CFc3eX/4KRAHkGowQC/1aGcxWDV1AAAAAElFTkSuQmCC" alt="USA" class="flag-img" data-country="USA" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAJUlEQVR4nO3BMQEAAAgDoL9/aMKOAAAAAAAAAAAAAAAAAAAAAAAAAAAwG0BPp0AAHslChMAAAAASUVORK5CYII=" alt="UK" class="flag-img" data-country="UK" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAPklEQVR4nO3BMQEAAAgDoL9/aMKoAAAAAAAAAAAAAAAAAAAAAAAAAAAwG0BOpgAAAGCFNMx4nJYmgAAAABJRU5ErkJggg==" alt="Canada" class="flag-img" data-country="Canada" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAIklEQVR4nO3BMQEAAAgDoL9/aMKowAAAAAAAAAAAAAAAAAAAAAAAAADYB3BAF5vRqNMAAAAASUVORK5CYII=" alt="Australia" class="flag-img" data-country="Australia" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAMklEQVR4nO3BMQEAAAgDoL9/aMKjAAAAAAAAAAAAAAAAAAAAAAAAAABwG0BOvQAAACt4RAszjVmgAAAABJRU5ErkJggg==" alt="New Zealand" class="flag-img" data-country="New Zealand" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAALklEQVR4nO3BMQEAAAgDoL9/aMKgAAAAAAAAAAAAAAAAAAAAAAAwG0BOlIAAAQEvRwAwx3/MJ0AAAAASUVORK5CYII=" alt="Singapore" class="flag-img" data-country="Singapore" />
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAAm9d5DAAAAJklEQVR4nO3BMQEAAAgDoL9/aMCoAAAAAAAAAAAAAAAAAAAAAAAADYB3BAGt8Pq7cAAAAASUVORK5CYII=" alt="Russia" class="flag-img" data-country="Russia" />
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <button class="close-btn" id="closeModal">X</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalContent"></p>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const closeModal = document.getElementById('closeModal');
+
+  const countryInfo = {
+    'USA': 'USA is a top destination for study abroad with world-class universities and diverse culture.',
+    'UK': 'The UK offers prestigious universities with rich history and diverse academic programs.',
+    'Canada': 'Canada is known for its welcoming environment and excellent education system.',
+    'Australia': 'Australia has great universities, beautiful campuses, and vibrant student life.',
+    'New Zealand': 'New Zealand provides quality education and stunning natural landscapes.',
+    'Singapore': 'Singapore offers high-quality education with strong industry connections.',
+    'Russia': 'Russia has renowned universities especially strong in science and engineering.'
+  };
+
+  document.querySelectorAll('.flag-img').forEach(img => {
+    img.addEventListener('click', () => {
+      const country = img.getAttribute('data-country');
+      modalTitle.textContent = country;
+      modalContent.textContent = countryInfo[country] || 'Information coming soon.';
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
+
+  modal.addEventListener('click', (e) => {
+    if(e.target === modal) {
+      modal.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>
